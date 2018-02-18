@@ -22,8 +22,8 @@ String replaced_str = s.replaceString(r, "");
 // This also applies to methods that return String[]
 ```
 
-Note 1: I will not repeat overridden methods, or the String variant of methods in the documentation. 
-Note 2: SuperString is immutable. All methods return a new SuperString as a result.
+1. Note 1: I will not repeat overridden methods, or the String variant of methods in the documentation. 
+2. Note 2: SuperString is immutable. All methods return a new SuperString as a result.
 
 # Cool things you can do
 
