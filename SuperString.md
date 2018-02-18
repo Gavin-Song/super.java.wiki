@@ -32,7 +32,7 @@ A code example is worth a thousand words.
 ## Iterate over the SuperString
 ```java
 SuperString s = new SuperString("hello world");
-for(SuperString char: s){
+for(SuperString ch: s){
     System.out.println(s);
 }
 ```
