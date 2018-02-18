@@ -264,4 +264,57 @@ new SuperString("2018-02-15").isISO8601Date(); // true
 new SuperString("2018-02-15T23:30:09+00:00").isISO8601Date(); // true
 ```
 
+## isLower()
+Is the string only composed of lowercase characters? Example:
+```java
+new SuperString("hi123").isLower(); // true
+new SuperString("Hi123").isLower(); // false
+```
+
+## isMorseCode()
+Is the string valid morse code? Only . and - are allowed (No slashes). Example:
+```java
+new SuperString(".... . .-.. .-.. --- .-- --- .-. .-.. -..").isMorseCode(); // true
+new SuperString("......").isMorseCode(); // false, not valid morse
+```
+
+## isNumber()
+
+Is the string a valid number? Only decimal numbers are supported, such as 1.3 and -2. Scientific notation and fractions are not supported. Example:
+```java
+new SuperString("5").isNumber(); // true
+new SuperString("-.2").isNumber(); // true
+new SuperString("not a number").isNumber(); // false
+```
+
+## isNumeric()
+
+Does the string only contain numeric characters? Example:
+```java
+new SuperString("123").isNumeric(); // true
+new SuperString("abc").isNumeric(); // false
+```
+
+## isUpper()
+
+Is the string only made of uppercase characters? Example:
+```java
+new SuperString("HI123").isUpper(); // true
+new SuperString("Hi123").isUpper(); // false
+```
+
+## isValidEmail()
+
+Is the string a valid email? Very basic regex matching, just checks if it follows this pattern:
+```
+[some text]@[some text]
+```
+Example:
+```java
+new SuperString("admin@admin.admin").isValidEmail(); // true
+```
+
+
+
+
 
