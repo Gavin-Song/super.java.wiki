@@ -136,5 +136,132 @@ new SuperString("test").ensureLeft("/"); // Returns "/test"
 new SuperString("/test").ensureLeft("/"); // Returns "/test"
 ```
 
+## ensureRight(suffix)
+
+Makes sure the right of the string starts with suffix. If it doesn't it appends suffix to the string, otherwise returns the string unchanged. Example:
+```java
+new SuperString("SuperString is cool").ensureLeft("!"); // Returns "SuperString is cool!"
+new SuperString("SuperString is cool!").ensureLeft("!"); // Returns "SuperString is cool!"
+```
+
+## getHashCode()
+
+Returns the hashcode, like how System.out.print does for objects. Example:
+```java
+new SuperString("something").getHashCode(); // Returns SuperString@1540e19d
+```
+
+## getStringAt(int index)
+
+Returns a **String** of length 1 representing the character at the index. Example:
+```java
+new SuperString("test").getStringAt(1); // Returns "e"
+```
+
+## getSuperStringAt(int index)
+
+Returns a **SuperString** of length 1 representing the character at the index. Example:
+```java
+new SuperString("test").getStringAt(1); // Returns "e"
+```
+
+## includes(String substr)
+
+Does substr occur in the string? Example:
+```java
+new SuperString("hello world").includes("world"); // true
+new SuperString("hello world").includes("apple"); // false
+```
+
+## initals()
+
+Takes the first letter of each word and returns the acronym made. Example:
+```java
+new SuperString("Some sentence with spaces"); // Returns SSWS
+```
+
+## insert(int index, String substr)
+
+Inserts substr at the index, and returns the new string. Example:
+```java
+new SuperString("word").insert(3, "l"); // Returns "world"
+```
+
+## is24HourTime()
+
+Is the string in a valid 24 time format? Example:
+```java
+new SuperString("23:12").is24HourTime(); // true
+new SuperString("2018").is24HourTime(); // false
+```
+
+## isAfterAlphabetically(String s)
+
+Is the string sorted after alphabetically compared to s? This method uses compareToIgnoreCase. If s equals the string, returns false. Example:
+```java
+new SuperString("b").isAfterAlphabetically("a"); // true
+new SuperString("a").isAfterAlphabetically("b"); // false
+new SuperString("a").isAfterAlphabetically("a"); // false
+```
+
+## isAlpha
+
+Does the string only contain alphabetical characters? Example:
+```java
+new SuperString("abc").isAlpha(); // true
+new SuperString("abc123+").isAlpha(); // false
+```
+
+## isAlphaNumeric
+
+Does the string only contain alphanumeric characters? Example:
+```java
+new SuperString("abc123").isAlphaNumeric(); // true
+new SuperString("abc+123").isAlphaNumeric(); // false
+```
+
+## isBeforeAlphabetically(String s)
+
+Is the string sorted before alphabetically compared to s? This method uses compareToIgnoreCase. If s equals the string, returns false. Example:
+```java
+new SuperString("a").isBeforeAlphabetically("b"); // true
+new SuperString("b").isBeforeAlphabetically("a"); // false
+new SuperString("a").isBeforeAlphabetically("a"); // false
+```
+
+## isBlank()
+_This has an alias: isEmpty()_
+
+Is the string only composed of blank spaces (newlines, escapes, etc...) Example:
+```java
+new SuperString("   \n").isBlank(); // true
+```
+
+## isDDMMYYYY()
+
+Does the string match the DD/MM/YYYY date format? Example:
+```java
+new SuperString("25/12/1991").isDDMMYYYY(); // true
+new SuperString("19-01-2038").isDDMMYYYY(); // true
+new SuperString("12/31/1999").isDDMMYYYY(); // false, this is mm/dd/yyyy
+```
+
+## isHexColorCode()
+_This has an alias: isHexColourCode()_
+
+Is the string a valid hex color code? Example:
+```java
+new SuperString("#ABABAB").isHexColorCode(); // true
+new SuperString("#FFF").isHexColorCode(); // true
+new SuperString("#HHH").isHexColorCode(); // false
+```
+
+## isISO8601Date()
+
+Does the string follow the ISO-8601 date/time format? (See [https://en.wikipedia.org/wiki/ISO_8601](https://en.wikipedia.org/wiki/ISO_8601)) Example:
+```java
+new SuperString("2018-02-15").isISO8601Date(); // true
+new SuperString("2018-02-15T23:30:09+00:00").isISO8601Date(); // true
+```
 
 
