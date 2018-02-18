@@ -6,7 +6,7 @@ Duplicates and extends the default functionality of a string. Many common method
 SuperString s = new SuperString("Some string here");
 ```
 
-All String methods are replicated in SuperString, along with a ton of new ones. All methods that have a String parameter are also overloaded to accept SuperString. All methods that normally return a String in the String class now return a SuperString (ie replace). If you want to use a string instead, simply add "String" to the method name. Example:
+**All String methods are replicated in SuperString**, along with a ton of new ones. All methods that have a String parameter are also overloaded to accept SuperString. All methods that normally return a String in the String class now return a SuperString (ie replace). If you want to use a string instead, simply add "String" to the method name. Example:
 
 ```java
 SuperString s = new SuperString("Hello world!");
@@ -18,9 +18,12 @@ SuperString replaced = s.replace(r, "");
 
 // Adding a "String" to the method name returns a String
 String replaced_str = s.replaceString(r, "");
+
+// This also applies to methods that return String[]
 ```
 
-Note: I will not repeat overridden methods, or the String variant of methods in the documentation. 
+Note 1: I will not repeat overridden methods, or the String variant of methods in the documentation. 
+Note 2: SuperString is immutable. All methods return a new SuperString as a result.
 
 # Non-static methods
 
@@ -48,4 +51,48 @@ Returns the substring between 2 strings. If either a or b is not present, will d
 new SuperString("<p>Some text</p>").between("<a>", "</p>"); // Returns "Some text"
 new SuperString("<p>Some text and more").between("<p>", "</p>"); // Returns "Some text and more"
 new SuperString("Some text</p>").between("<p>", "</p>"); // Returns "Some text"
+```
+
+## camelize()
+
+Converts a string from underscore-case or dash-case to CamelCase (Class style). Example:
+```java
+new SuperString("some_short-text").camelize(); // Returns "SomeShortText
+```
+
+## capitalize()
+
+Capitalizes the first letter, then lowercases the rest of the string (Ignores words). Example:
+```java
+new SuperString("hEllO WoRlD")capitalize(); // Returns "Hello world"
+```
+
+## chompLeft(String prefix)
+
+If prefix is at the beginning of the string, remove it. Example:
+```java
+new SuperString("/command").chompLeft("/"); // Returns "command"
+new SuperString("command").chompLeft("/"); // Returns "command"
+```
+
+## chompRight(String suffix)
+
+If suffix is at the end of the string, remove it. Example:
+```java
+new SuperString("cool!").chompRight("!"); // Returns "cool"
+new SuperString("cool").chompRight("!"); // Returns "cool"
+```
+
+## chunk(int chunks)
+
+Chunks the string into chunks of size `chunks`. It is possible the last chunk could be shorter than the rest, if the string doesn't divide chunks evenly. Example:
+```java
+new SuperString("hello world").chunk(2); // Returns {"he", "ll", "o ", "wo", "rl", "d"}}
+```
+
+## chunkIntoNChunks(int n)
+
+Chunks the string into `chunks` chunks. It is possible the last chunk could be shorter than the rest, if the string doesn't divide chunks evenly. Example:
+```java
+new SuperString("hello world").chunkIntoNString(3); // Returns {"hell", "o wo", "rld"}
 ```
