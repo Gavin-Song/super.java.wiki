@@ -18,3 +18,32 @@ SuperString replaced = s.replace(r, "");
 
 // Adding a "String" to the method name returns a String
 String replaced_str = s.replaceString(r, "");```
+
+Note: I will not repeat overridden methods, or the String variant of methods in the documentation. 
+
+# Non-static methods
+
+## after(String a)
+
+Returns the substring after the first occurrence of a. If a is not present, returns the entire string. Example:
+```java
+new SuperString("This class is cool").after("is "); // Returns "cool"
+new SuperString("This class is cool").after("doesn't exist"); // Returns "This class is cool"
+```
+
+## before(String a)
+
+Returns the substring before the first occurrence of a. If a is not present, returns the entire string. Example:
+```java
+new SuperString("This class is cool").before(" is"); // Returns "This class"
+new SuperString("This class is cool").before("doesn't exist"); // Returns "This class is cool"
+```
+
+## between(String a, String b)
+
+Returns the substring between 2 strings. If either a or b is not present, will default to 0 and string.length, respectively, as indices for the substring. Example:
+```java
+new SuperString("<p>Some text</p>").between("<a>", "</p>"); // Returns "Some text"
+new SuperString("<p>Some text and more").between("<p>", "</p>"); // Returns "Some text and more"
+new SuperString("Some text</p>").between("<p>", "</p>"); // Returns "Some text"
+```
