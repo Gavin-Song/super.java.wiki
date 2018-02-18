@@ -40,6 +40,13 @@ for(SuperString ch: s){
     System.out.println(s); // Prints each letter
 }
 ```
+## Substring with negative index
+Counts backwards, like in python. Should also work on most methods that have an index parameter. 
+
+```java
+new SuperString("abcde").substring(0, -2); // "abc"
+```
+
 ## Get the length without using .length()
 ```java
 int length = new SuperString("hi").length; // 2
@@ -529,3 +536,86 @@ new SuperString("a.b.c.d.e").splitFromRight(".", 2); // {"e", "d", "a.b.c"}
 
 **WARNING** Internally splitFromRight creates a copy of the array - if your array is very large, you might suffer intense memory usage. (Should have no issues with small arrays)
 
+
+## strip()
+
+Functions the same as String.trim() (Removes leading/trailing whitespace)
+
+## strip(char... args) 
+## strip(String... args)
+## strip(SuperString... args)
+
+Removes all occurrences of args from the string. You can either pass args as an array, or as individual arguments (Ie `strip({"a", "b"})` vs `strip("a", "b")`. Example:
+```java
+new SuperString("abc").strip("a", "b"); // "c"
+```
+
+## stripLeft(char... args) 
+## stripLeft(String... args)
+## stripLeft(SuperString... args)
+
+Removes all occurrences of args from the string, but only if the string starts with it. You can either pass args as an array, or as individual arguments (Ie `strip({"a", "b"})` vs `strip("a", "b")`. Example:
+```java
+new SuperString("abc").stripLeft("a", "b"); // "bc"
+```
+
+## stripRight(char... args) 
+## stripRight(String... args)
+## stripRight(SuperString... args)
+
+Removes all occurrences of args from the string, but only if the string ends with it. You can either pass args as an array, or as individual arguments (Ie `strip({"a", "b"})` vs `strip("a", "b")`. Example:
+```java
+new SuperString("abc").stripRight("b", "c"); // "ab"
+```
+
+## stripPunctuation()
+Removes all punctuation from the string. Example:
+```java
+new SuperString("This is so cool! Amazing.").stripPunctuation(); // "This is so cool Amazing"
+```
+
+## substr(int index, int length)
+
+Similar to Javascript's substr, however it can throw an IndexOutOfBoundsException if the index is not in range of the string (However, index can be negative, in which it will count backwards from the string) 
+
+Removes the portion of length `length` starting at `index`
+
+Example:
+```
+new SuperString("hello world").substr(1, 4); // "ello".
+```
+
+## swapCase()
+
+Inverts the case. Example:
+```java
+new SuperString("Hello").swapCase(); // "hELLO"
+```
+
+## titleCase()
+
+Different from capitalize. Capitalizes the first letter of each word (While capitalize only does so for entire string). Example:
+```java
+new SuperString("heLLO WoRld").titleCase(); // "Hello World"
+```
+
+## toBigDecimal()
+
+Converts to BigDecimal Object using BigDecimal's constructor. Example:
+```java
+new SuperString("5.5").toBigDecimal(); // [BigDecimal Object]
+new SuperString("not a number").toBigDecimal(); // Errors
+```
+
+## toBool()
+
+Converts to a boolean. The strings `yes`, `true`, `y` and `1` convert to true (Case insensitive), any other string returns false. Example:
+```java
+new SuperString("true").toBool(); // true
+new SuperString("YES").toBool(); // true
+new SuperString("asdsada").toBool(); // false
+```
+
+## toDouble()
+
+Converts string to double, using `Double.parseDouble`
