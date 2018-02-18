@@ -169,8 +169,8 @@ new SuperString("/test").ensureLeft("/"); // Returns "/test"
 
 Makes sure the right of the string starts with suffix. If it doesn't it appends suffix to the string, otherwise returns the string unchanged. Example:
 ```java
-new SuperString("SuperString is cool").ensureLeft("!"); // Returns "SuperString is cool!"
-new SuperString("SuperString is cool!").ensureLeft("!"); // Returns "SuperString is cool!"
+new SuperString("SuperString is cool").ensureRight("!"); // Returns "SuperString is cool!"
+new SuperString("SuperString is cool!").ensureRight("!"); // Returns "SuperString is cool!"
 ```
 
 ## getHashCode()
@@ -487,4 +487,45 @@ new SuperString("test").reverse(); // "tset"
 
 ## right(int n)
 
-Takes the right n characters. If n < 0, takes the left n instead. 
+Takes the right n characters. If n < 0, takes the left n instead. n should be less than the length of the string, otherwise it might throw an IndexOutOfBounds exception. Example:
+```java
+new SuperString("test").right(2); // "st"
+``` 
+
+## rotate(int offset)
+
+Rotates the string by offset. Values are rotated going to the left. If a negative offset is passed, it will rotate to the right instead. Example:
+```java
+new SuperString("hello world").rotateString(1) // "ello worldh"
+```
+
+## shift(int offset, boolean only_shift_alpha=true)
+
+Shifts each letter by offset. 
+* If `only_shift_alpha` is true, then it acts like a Caesar cipher, shifting each letter up `offset` places. All letters become uppercase, and non-alphabetical characters remain unchanged. 
+* Otherwise, shifts each character up by their ASCII character code.
+
+Example:
+```java
+new SuperString("attack at dawn").shiftString(2); // "CVVCEM CV FCYP"
+new SuperString("attack at dawn").shiftString(2, false); // "cvvcem\"cv\"fcyp"
+```
+
+## splice(int index, int length, String replacement) 
+
+Replaces the portion of the string starting from index of length `length` with replacement. Same as JS array splicing. Example:
+```java
+new SuperString("hello world").splice(0, 5, "goodbye"); // "goodbye world"
+new SuperString("hello word").splice(9, 0, "l"); // "hello world"
+```
+
+## splitFromRight(String s, int limit=infinity)
+
+Splits from the right of the string, by string s. (Note that s is **NOT** a regex). Limit is the max number of times it will split by s, in other words, the resulting array has a length of at most limit + 1. Example:
+```java
+new SuperString("a.b.c.d.e").splitFromRight("."); // {"e", "d", "c", "b", "a"}
+new SuperString("a.b.c.d.e").splitFromRight(".", 2); // {"e", "d", "a.b.c"}
+```
+
+**WARNING** Internally splitFromRight creates a copy of the array - if your array is very large, you might suffer intense memory usage. (Should have no issues with small arrays)
+
