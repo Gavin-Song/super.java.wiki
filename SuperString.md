@@ -33,26 +33,26 @@ String replaced_str = s.replaceString(r, "");
 
 A code example is worth a thousand words.
 
-## Iterate over the SuperString
+### Iterate over the SuperString
 ```java
 SuperString s = new SuperString("hello world");
 for(SuperString ch: s){
     System.out.println(s); // Prints each letter
 }
 ```
-## Substring with negative index
+### Substring with negative index
 Counts backwards, like in python. Should also work on most methods that have an index parameter. 
 
 ```java
 new SuperString("abcde").substring(0, -2); // "abc"
 ```
 
-## Get the length without using .length()
+### Get the length without using .length()
 ```java
 int length = new SuperString("hi").length; // 2
 ```
 
-## Access inner String directly
+### Access inner String directly
 ```java
 String s = new SuperString("s").str; // "s"
 ```
@@ -619,3 +619,90 @@ new SuperString("asdsada").toBool(); // false
 ## toDouble()
 
 Converts string to double, using `Double.parseDouble`
+
+## toInt()
+
+Converts to int, using `Integer.parseInt`
+
+## toFloat()
+
+Converts to float, using `Float.parseFloat`
+
+## toLong()
+
+Converts to long, using `Long.parseLong`
+
+## toStringArray()
+__Returns a String[]__
+
+Returns a String[] where each element is a character in the String. Example:
+```java
+new SuperString("hello").toStringArray(); // {"h", "e", "l", "l", "o"}
+```
+
+## toSuperStringArray()
+__Returns a SuperString[]__
+
+Same as toStringArray(), but returns a SuperString[]
+
+## trim()
+
+Removes whitespace from the beginning and end of the string. Example:
+```java
+new SuperString("   trim    \n").trim(); // "trim"
+```
+
+## trimLeft()
+
+Removes whitespace from the beginning of the string. Example:
+```java
+new SuperString("   trim    \n").trimLeft(); // "trim    \n"
+```
+
+
+## trimRight()
+
+Removes whitespace from the end of the string. Example:
+```java
+new SuperString("   trim    \n").trimRight(); // "   trim"
+```
+
+## truncate(int length, String suffix="...")
+
+Shortens the string to length (Including suffix in the length), and adds `suffix` to the end of the string. If the string is already short enough, returns it unchanged. Example: 
+```java
+new SuperString("some long string blah blah").truncate(10); // "some lon..."
+new SuperString("short").truncate(10); // "short"
+```
+
+## uncapitalize() 
+
+Makes the first letter of the string lowercase. Example:
+```java
+new SuperString("HeLLO").uncapitalize(); // "heLLO"
+```
+
+## underscore()
+
+Converts from CamelCase to underscore. Example:
+```
+new SuperString("CamelCase").underscore(); // "camel_case"
+```
+
+## wrap(int line_length, boolean allow_word_break=true)
+
+Adds newlines into the string so that each line is line_length long. If allow_word_break is true, then it will break between words, if disabled it will not break between words at all, no matter how long. Example:
+
+```java
+new SuperString("this is some very long text").wrap(10);
+/* Output:
+this is so
+me very lo
+ng text */
+
+new SuperString("this is some very long text").wrap(10, false);
+/* Output:
+this is some
+very long text */
+```
+
