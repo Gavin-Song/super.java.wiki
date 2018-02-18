@@ -17,11 +17,13 @@ SuperString r = new SuperString("world");
 SuperString replaced = s.replace(r, ""); 
 
 // Adding a "String" to the method name returns a String
-String replaced_str = s.replaceString(r, "");```
+String replaced_str = s.replaceString(r, "");
+```
 
 Note: I will not repeat overridden methods, or the String variant of methods in the documentation. 
 
 # Non-static methods
+
 
 ## after(String a)
 
