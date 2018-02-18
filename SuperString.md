@@ -25,6 +25,10 @@ String replaced_str = s.replaceString(r, "");
 1. Note 1: I will not repeat overridden methods, or the String variant of methods in the documentation. 
 2. Note 2: SuperString is immutable. All methods return a new SuperString as a result.
 
+
+***
+
+
 # Cool things you can do
 
 A code example is worth a thousand words.
@@ -48,7 +52,7 @@ String s = new SuperString("s").str; // "s"
 
 (Don't worry about the last 2 - the instance variables are final and cannot be changed accidentally)
 
-
+***
 
 # Non-static methods
 
@@ -339,7 +343,148 @@ Example:
 new SuperString("admin@admin.admin").isValidEmail(); // true
 ```
 
+## isValidIpv4()
+
+Is the string a valid ipv4 address? Example:
+```java
+new SuperString("255.255.255.0").isValidIpv4(); // true
+```
+
+## isValidIpv6()
+
+Is the string a valid ipv6 address? Example:
+```java
+new SuperString("2001:0db8:85a3:0000:0000:8a2e:0370:7334").isValidIpv6(); // true
+```
+
+##  isValidPhoneNumber()
+
+Very basic phone number checking. Basically, does the string match this pattern:
+```
+[some numbers][maybe some random symbols][some numbers] etc...
+```
+
+Example:
+```java
+new SuperString("123-456-7890").isValidPhoneNumber(); // true, yes...
+new SuperString("1234567890").isValidPhoneNumber(); // true, yes...
+new SuperString("123").isValidPhoneNumber(); // true, yes...
+new SuperString("12").isValidPhoneNumber(); // false
+```
+
+## isValidPostalCode()
+
+Is the string a valid postal code? Only supports Canadian and American postal codes. Example:
+```java
+new SuperString("10001").isValidPostalCode(); // true
+new SuperString("A1A1A1").isValidPostalCode(); // true
+```
+
+## isValidUrl()
+
+Is the string a valid url? Urls can start with either `http:`, `https:`, `ftp:` or `file:`, although not required to. Example:
+```java
+new SuperString("https://google.com").isValidUrl(); // true
+new SuperString("test.test").isValidUrl(); // true
+new SuperString("ftp://test.test").isValidUrl(); // true
+```
+
+## isValidUsername()
+
+Is the string a valid username? Usernames are alphanumeric and are between 3-16 characters long, inclusive. Example:
+```java
+new SuperString("Superstring123").isValidUsername(); // true
+```
+
+## isValidYoutubeUrl()
+
+Is the string a valid youtube url? Example:
+```java
+new SuperString("https://www.youtube.com/watch?v=dQw4w9WgXcQ").isValidYoutubeUrl(); // true
+new SuperString("https://youtu.be/dQw4w9WgXcQ").isValidYoutubeUrl(); // true
+new SuperString("https://youtu.be/dQw4w9WgXcQ?t=10").isValidYoutubeUrl(); // true
+```
+
+## left(int n)
+
+Returns the left n characters. If n < 0, returns the right n characters instead. n should be less than the length of the string, otherwise it might throw an IndexOutOfBounds exception. Example:
+```java
+new SuperString("test").left(2); // "te"
+```
+
+## lines()
+__Returns a SuperString[]__
+
+Splits the string along newlines, and returns the array. Supports windows and UNIX newlines. Example:
+```java
+new SuperString("a\nb\nc").lines(); // {"a", "b", "c"}
+```
+
+## linesString()
+__Returns a String[]__
+
+Same as lines(), but returns a String[] array instead of a SuperString[]
+
+## match(String regex)
+__Returns an ArrayList<SuperString>__
+
+Returns all groups in the string that match the regex. Example:
+```java
+new SuperString("1 2 3").match("\d"); // ["1", "2", "3"]
+```
+
+## matchString(String regex)
+__Returns an ArrayList<String>__
+
+Same as match, but returns an ArrayList<String> instead.
+
+## pad(int target_length, String pad_char=" ")
+
+Pads the string to target_length with pad_char. If the string cannot be padded evenly on both sides, the beginning takes priority. Example:
+```java
+new SuperString("test").pad(6); // " test "
+new SuperString("test").pad(6, "-"); // "-test-"
+new SuperString("test").pad(7); // "  test "
+```
+
+Note: If pad_char has a length greater than 1, the resulting string could have a greater length than the parameter.
+
+## padLeft(int target_length, String pad_char=" ")
+
+Pads the string to target_length with pad_char, padding to the left. Example:
+```java
+new SuperString("test").padLeft(5); // " test"
+new SuperString("test").padLeft(5, "-"); // "-test"
+```
+
+Note: If pad_char has a length greater than 1, the resulting string could have a greater length than the parameter.
 
 
+## padRight(int target_length, String pad_char=" ")
+
+Pads the string to target_length with pad_char, padding to the right. Example:
+```java
+new SuperString("test").padRight(5); // "test "
+new SuperString("test").padRight(5, "-"); // "test-"
+```
+
+Note: If pad_char has a length greater than 1, the resulting string could have a greater length than the parameter.
 
 
+## repeat(int n)
+
+Repeats the string n times. Example:
+```java
+new SuperString("hi").repeat(3); // "hihihi"
+```
+
+## reverse()
+
+Reverses the string. Example:
+```java
+new SuperString("test").reverse(); // "tset"
+```
+
+## right(int n)
+
+Takes the right n characters. If n < 0, takes the left n instead. 
