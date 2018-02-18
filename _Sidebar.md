@@ -1,3 +1,5 @@
-### [SuperString](https://github.com/Gavin-Song/super.java/wiki/SuperString)
+### [Home](https://github.com/Gavin-Song/super.java/wiki)
+
+## [SuperString](https://github.com/Gavin-Song/super.java/wiki/SuperString)
 * [Instance Methods](https://github.com/Gavin-Song/super.java/wiki/Instance-Methods)
 * [Static Methods](https://github.com/Gavin-Song/super.java/wiki/Static-Methods)
