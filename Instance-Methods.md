@@ -1,7 +1,4 @@
 
-# Instance methods
-
-
 ## after(String a)
 
 Returns the substring after the first occurrence of a. If a is not present, returns the entire string. Example:
