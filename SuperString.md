@@ -25,6 +25,31 @@ String replaced_str = s.replaceString(r, "");
 Note 1: I will not repeat overridden methods, or the String variant of methods in the documentation. 
 Note 2: SuperString is immutable. All methods return a new SuperString as a result.
 
+# Cool things you can do
+
+A code example is worth a thousand words.
+
+## Iterate over the SuperString
+```java
+SuperString s = new SuperString("hello world");
+for(SuperString char: s){
+    System.out.println(s);
+}
+```
+## Get the length without using .length()
+```java
+int length = new SuperString("hi").length; // 2
+```
+
+## Access inner String directly
+```java
+String s = new SuperString("s").str;
+```
+
+(Don't worry about the last 2 - the instance variables are final and cannot be changed accidentally)
+
+
+
 # Non-static methods
 
 
