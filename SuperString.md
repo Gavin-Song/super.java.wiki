@@ -96,3 +96,45 @@ Chunks the string into `chunks` chunks. It is possible the last chunk could be s
 ```java
 new SuperString("hello world").chunkIntoNString(3); // Returns {"hell", "o wo", "rld"}
 ```
+
+## collapseWhitespace()
+
+Removes duplicate whitespace in the string, replacing with a single space. Example:
+```java
+new SuperString("test    test \n test").collapseWhitespaceString(); // Returns "test test test"
+```
+
+## count(String substring, boolean allow_overlap)
+
+Counts how many times substring appears in the string. If allow_overlap is true, then it will count overlapping matches. Example:
+```java
+new SuperString("ababababa").count("aba"); // Returns 2, since it avoids overlaps
+new SuperString("ababababa").count("aba", true); // Returns 4
+```
+
+## dasherize()
+
+Converts from camelCase to dashes. Example:
+```java
+new SuperString("CamelCase Test").dasherize(); // Returns "camel-case test"
+```
+
+
+## delete(int start_index, int end_index=start_index+1)
+
+Returns the string with the portion from start_index to end_index deleted. If end_index is not provided, deletes just the character at start_index. Example:
+```java
+new SuperString("hi").delete(0); // Returns "i"
+new SuperString("hello").delete(0, 2); // Returns "llo"
+```
+
+## ensureLeft(prefix)
+
+Makes sure the left of the string starts with prefix. If it doesn't it prepends prefix to the string, otherwise returns the string unchanged. Example:
+```java
+new SuperString("test").ensureLeft("/"); // Returns "/test"
+new SuperString("/test").ensureLeft("/"); // Returns "/test"
+```
+
+
+
