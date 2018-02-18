@@ -33,7 +33,7 @@ A code example is worth a thousand words.
 ```java
 SuperString s = new SuperString("hello world");
 for(SuperString ch: s){
-    System.out.println(s);
+    System.out.println(s); // Prints each letter
 }
 ```
 ## Get the length without using .length()
@@ -43,7 +43,7 @@ int length = new SuperString("hi").length; // 2
 
 ## Access inner String directly
 ```java
-String s = new SuperString("s").str;
+String s = new SuperString("s").str; // "s"
 ```
 
 (Don't worry about the last 2 - the instance variables are final and cannot be changed accidentally)
